@@ -5,6 +5,9 @@ using UnityEngine.Events;
 
 public class NPCDialogue : MonoBehaviour, IInteractable
 {
+    [HideInInspector]
+    public bool firstDialogueFinished;
+
     [Header("Speaker")]
     [Tooltip("The name of this NPC.")]
     public string speakerName;
@@ -32,6 +35,8 @@ public class NPCDialogue : MonoBehaviour, IInteractable
     [Header("Dialogue Lines")]
     [Tooltip("The sequence of dialogue lines this NPC will display.")]
     public DialogueLine[] lines;
+
+    public DialogueLine[] repeatingLine;
 
     [HideInInspector]
     public DialogueManager dialogueManager;

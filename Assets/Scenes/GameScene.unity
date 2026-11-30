@@ -1224,7 +1224,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1771,7 +1771,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3937,6 +3937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c05294824e4731f4b8c10487325dfbe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  firstDialogueFinished: 0
   speakerName: Skeleton
   portrait: {fileID: 21300000, guid: 76b803788e48e494eb8910ef77ca1d0a, type: 3}
   lines:
@@ -3982,6 +3983,13 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  repeatingLine:
+  - speaker: Skeleton
+    text: Well? use the key to open the door and clean up the rest of the place.
+    voiceLine: {fileID: 0}
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
   dialogueManager: {fileID: 0}
 --- !u!136 &303378709
 CapsuleCollider:
@@ -14252,7 +14260,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.65207493, y: -0.27349278, z: 0.27349278, w: 0.65207493}
   m_LocalPosition: {x: 5.52, y: -6.35936, z: -6.92}
-  m_LocalScale: {x: 0.31, y: 0.31, z: 0.31}
+  m_LocalScale: {x: 0.19, y: 0.19, z: 0.19}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 435438675}
@@ -14363,7 +14371,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5600002
+  m_Radius: 6.19
   m_Center: {x: 0, y: -0.0000009536743, z: 0}
 --- !u!4 &755719179 stripped
 Transform:
@@ -15209,10 +15217,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1800090521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 800, y: 800}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &837136982
 MonoBehaviour:
@@ -15260,6 +15268,7 @@ GameObject:
   - component: {fileID: 837495682}
   - component: {fileID: 837495684}
   - component: {fileID: 837495683}
+  - component: {fileID: 837495685}
   m_Layer: 5
   m_Name: ball
   m_TagString: Untagged
@@ -15324,6 +15333,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 837495681}
   m_CullTransparentMesh: 1
+--- !u!114 &837495685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 837495681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58e860f157068764e9e888b2faa32ed9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TweenHelper
+  hoverScale: 1.1
+  hoverSpeed: 10
+  hoverColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+  colorSpeed: 10
 --- !u!1 &839301127
 GameObject:
   m_ObjectHideFlags: 0
@@ -17018,7 +17043,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977231629}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -17076,13 +17101,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 977231629}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.30070576, y: 0, z: 0, w: 0.953717}
-  m_LocalPosition: {x: 0.62293, y: 9.030069, z: -27.18813}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.33, y: 9.030069, z: -27.18813}
+  m_LocalScale: {x: 8, y: 1, z: 500}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 19.8, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &977330521
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18314,7 +18339,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.65207493, y: -0.27349278, z: 0.27349278, w: 0.65207493}
   m_LocalPosition: {x: -3.76, y: -6.35936, z: -6.920001}
-  m_LocalScale: {x: 0.31, y: 0.31, z: 0.31}
+  m_LocalScale: {x: 0.19, y: 0.19, z: 0.19}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 435438675}
@@ -18425,7 +18450,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5600002
+  m_Radius: 6.19
   m_Center: {x: 0, y: -0.0000009536743, z: 0}
 --- !u!1 &1096496007
 GameObject:
@@ -24081,8 +24106,16 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 913321585068306238, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2563446433466663368, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
       propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2563446433466663368, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
+      propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5099365333718401946, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
@@ -24177,6 +24210,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5500365085270108047, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7622959247928912591, guid: 195f7ddb47c549646b8cb27fe01c9306, type: 3}
       propertyPath: m_Name
       value: clickIcon
@@ -24228,7 +24265,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.65207493, y: -0.27349278, z: 0.27349278, w: 0.65207493}
   m_LocalPosition: {x: 1.5, y: -6.35936, z: -4.78}
-  m_LocalScale: {x: 0.31, y: 0.31, z: 0.31}
+  m_LocalScale: {x: 0.19, y: 0.19, z: 0.19}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 435438675}
@@ -24339,7 +24376,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5600002
+  m_Radius: 6.19
   m_Center: {x: 0, y: -0.0000009536743, z: 0}
 --- !u!1 &1534529434
 GameObject:
@@ -25208,6 +25245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c05294824e4731f4b8c10487325dfbe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  firstDialogueFinished: 0
   speakerName: Skull
   portrait: {fileID: 21300000, guid: 76b803788e48e494eb8910ef77ca1d0a, type: 3}
   lines:
@@ -25238,6 +25276,13 @@ MonoBehaviour:
         m_Calls: []
   - speaker: Skull
     text: Oh, woe is me, I'm simply nothing without my bones.
+    voiceLine: {fileID: 0}
+    onLineFinished:
+      m_PersistentCalls:
+        m_Calls: []
+  repeatingLine:
+  - speaker: Skull
+    text: Oh, my poor poor bones :(
     voiceLine: {fileID: 0}
     onLineFinished:
       m_PersistentCalls:
@@ -27759,7 +27804,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -28405,8 +28450,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: fcef1d2820a1b9146acbea38c1f45949, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -28437,11 +28482,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GoopClean
   image: {fileID: 837136982}
   dirtyTexture: {fileID: 2800000, guid: 8a2c690fceb6de849b819be2ab98a442, type: 3}
-  cleanTexture: {fileID: 2800000, guid: 02e5dfd0a2a683642999fe4760baa6ec, type: 3}
-  brushSize: 65
+  cleanTexture: {fileID: 2800000, guid: fcef1d2820a1b9146acbea38c1f45949, type: 3}
+  brushSize: 125
   cleanRequired: 0.9
   alphaThreshold: 0.01
-  cleanSpeed: 3
+  cleanSpeed: 2
   audioSource: {fileID: 524899272}
   scrubAudioSource: {fileID: 378768091}
   scrubSound: {fileID: 8300000, guid: 920e15b5417243341b4a0fe83695126b, type: 3}

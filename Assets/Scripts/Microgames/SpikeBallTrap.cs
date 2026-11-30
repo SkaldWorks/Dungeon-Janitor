@@ -11,7 +11,7 @@ public class SpikeBallTrap : MonoBehaviour, IMinigame
     [SerializeField, Min(0f)] private float swingAcceleration = 90f;
     [SerializeField, Min(0f)] private float damping = 0.8f;
     [SerializeField, Min(0f)] private float maxSpeed = 100f;
-
+    
     [Header("Input")]
     [SerializeField, Min(0f)] private float inputStrength = 1f;
     [SerializeField, Min(0f)] private float pointerSensitivity = 0.005f;

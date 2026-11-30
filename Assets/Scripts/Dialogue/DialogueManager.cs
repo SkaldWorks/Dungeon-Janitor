@@ -6,23 +6,16 @@ using UnityEngine.UI;
 public class DialogueManager : MonoBehaviour
 {
     [Header("Dialogue UI")]
-    [Tooltip("The panel displayed while a dialogue is active.")]
     public GameObject dialoguePanel;
-
-    [Tooltip("The UI text component that displays the current speaker's name.")]
     public TMP_Text speakerText;
-
-    [Tooltip("The UI image that displays the current speaker's portrait.")]
     public Image speakerPortrait;
-
-    [Tooltip("The UI text component that displays the current dialogue line.")]
     public TMP_Text dialogueText;
 
     [Header("Dialogue Audio")]
-    [Tooltip("The audio source used to play voice lines during dialogue.")]
     public AudioSource voiceSource;
 
     private NPCDialogue currentNPC;
+    private NPCDialogue.DialogueLine[] activeLines;
     private int currentLineIndex;
 
     private void Awake()
@@ -37,13 +30,18 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(NPCDialogue npc)
     {
-        if (npc.lines == null || npc.lines.Length == 0)
+        EndDialogue();
+
+        // Choose dialogue based on whether the FIRST dialogue has finished.
+        activeLines = npc.firstDialogueFinished
+            ? npc.repeatingLine
+            : npc.lines;
+
+        if (activeLines == null || activeLines.Length == 0)
         {
-            EndDialogue();
+            Debug.LogWarning("No dialogue lines assigned for " + npc.speakerName, npc);
             return;
         }
-
-        EndDialogue();
 
         currentNPC = npc;
         currentLineIndex = 0;
@@ -57,8 +55,7 @@ public class DialogueManager : MonoBehaviour
         if (currentNPC != npc)
             return;
 
-        NPCDialogue.DialogueLine line =
-            currentNPC.lines[currentLineIndex];
+        NPCDialogue.DialogueLine line = activeLines[currentLineIndex];
 
         if (line != null)
             line.onLineFinished.Invoke();
@@ -68,8 +65,12 @@ public class DialogueManager : MonoBehaviour
 
         currentLineIndex++;
 
-        if (currentLineIndex >= currentNPC.lines.Length)
+        if (currentLineIndex >= activeLines.Length)
         {
+            // Only mark the first dialogue as finished if it was the main dialogue.
+            if (!npc.firstDialogueFinished)
+                npc.firstDialogueFinished = true;
+
             EndDialogue();
             return;
         }
@@ -92,13 +93,13 @@ public class DialogueManager : MonoBehaviour
             dialoguePanel.SetActive(false);
 
         currentNPC = null;
+        activeLines = null;
         currentLineIndex = 0;
     }
 
     private void ShowLine()
     {
-        NPCDialogue.DialogueLine line =
-            currentNPC.lines[currentLineIndex];
+        NPCDialogue.DialogueLine line = activeLines[currentLineIndex];
 
         if (line == null)
         {
